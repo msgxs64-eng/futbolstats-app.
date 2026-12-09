@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#061b0e">
+<meta name="theme-color" content="#07130b">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>FútbolStats</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,800&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -123,13 +124,201 @@ select,input{max-width:100%}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.
 .ssel .ssv{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;margin-top:2px}
 .ssel .ssv i{font-style:normal;font-size:14px;color:var(--mu)}
 .ssel select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer;font-size:16px;border:0}
+
+.live-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--a);font-weight:800;margin:0}
+.muted{color:var(--mu);font-size:13px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:12px}
+.news-card{display:flex;flex-direction:column;gap:9px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.news-card img{width:100%;height:170px;object-fit:cover;border-radius:9px;background:rgba(255,255,255,.05)}
+.news-card h3{font-size:18px;line-height:1.25;margin:0}
+.news-card p{font-size:13px;color:var(--mu);margin:0;line-height:1.45}
+.news-meta{display:flex;justify-content:space-between;gap:8px;color:var(--mu);font-size:11px}
+.news-card a{color:var(--a);font-weight:700;text-decoration:none;margin-top:auto}
+.live-tabs{margin-top:10px}
+.data-table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.data-table-wrap table{min-width:520px}
+.live-match{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:9px 0}
+.live-team{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.live-team:last-child{justify-content:flex-end;text-align:right}
+.live-team span{overflow-wrap:anywhere}
+.live-score{text-align:center;font:800 25px 'Barlow Semi Condensed';white-space:nowrap}
+.live-score small{display:block;font:600 10px sans-serif;color:var(--mu)}
+.live-dot{color:#ef4444;font-size:10px;font-weight:800}
+.api-note{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--mu);font-size:12px}
+.empty-state{padding:28px 16px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:12px;color:var(--mu)}
+@media(max-width:560px){.live-head{align-items:flex-start}.live-head .btn{white-space:nowrap}.live-match{gap:5px;padding:10px 7px}.live-team{font-size:12px}.live-score{font-size:20px}}
+
+/* FútbolStats responsive redesign + community/profile prototype */
+:root{--surface-soft:rgba(255,255,255,.045)}
+nav{gap:3px;padding:9px 14px}
+.nb{padding:10px 9px;font-size:14px}
+.carrera-nav{color:var(--a2);font-weight:700}
+.theme-global{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;font-size:18px}
+.section-intro{padding:28px 0 14px}.section-intro h1{font-size:clamp(30px,5vw,46px);margin:4px 0}
+.eyebrow{letter-spacing:2px;font-size:11px;color:var(--a);font-weight:800;margin:0 0 6px}
+.muted{color:var(--mu)}
+.profile-cover{height:190px;border-radius:0 0 14px 14px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--a) 45%,#07150c),#101e35 65%,#070b12);background-size:cover;background-position:center;position:relative;margin:12px 0 0}
+.cover-actions{position:absolute;right:14px;bottom:12px}
+.profile-head{display:flex;gap:18px;align-items:center;margin-top:-2px;border-radius:0 0 14px 14px;flex-wrap:wrap}
+.profile-avatar-wrap{width:112px;flex:none;margin-top:-54px;position:relative}
+.profile-avatar{width:104px;height:104px;border:4px solid var(--bg1);border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:40px;overflow:hidden;background-size:cover;background-position:center}
+.avatar-change{font-size:12px;padding:6px 9px;margin-top:6px}
+.profile-heading{flex:1;min-width:160px}.profile-heading h1{font-size:30px}
+.profile-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--a);font-size:12px}
+.profile-grid{margin-top:16px}.profile-grid .card{min-height:130px}
+.editor-card{margin-top:14px}.editor-card[hidden],#club-detail[hidden]{display:none}
+.editor-card .ed label{display:flex;flex-direction:column;gap:5px;color:var(--mu);font-size:13px;flex:1}
+.editor-card .ed input,.editor-card .ed select,.club-create input,.club-create select{width:100%;min-width:0}
+.editor-card .ed .row{align-items:end}
+.player-chip{display:flex;align-items:center;gap:14px;margin-top:12px}
+.player-shirt{width:64px;height:72px;border-radius:14px;background:linear-gradient(145deg,var(--a),color-mix(in srgb,var(--a) 30%,#101820));display:grid;place-items:center;color:#07120b;font-weight:900;font-size:25px;clip-path:polygon(20% 0,38% 8%,62% 8%,80% 0,100% 22%,83% 42%,75% 32%,75% 100%,25% 100%,25% 32%,17% 42%,0 22%)}
+.composer{margin:14px 0}.composer textarea{width:100%;min-height:100px;resize:vertical;background:transparent;border:0;color:var(--tx);font:inherit;outline:none}
+.composer-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.composer-tools .btn.p{margin-left:auto}
+#post-preview img{max-height:180px;max-width:100%;border-radius:10px;margin-top:8px}
+.feed-filters{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:14px 0}
+.feed-list{display:grid;gap:12px;max-width:760px}
+.post-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+.post-top{display:flex;gap:10px;align-items:center}.post-avatar{width:38px;height:38px;border-radius:50%;background:var(--surface-soft);display:grid;place-items:center;overflow:hidden;background-size:cover;background-position:center}
+.post-author{font-weight:700}.post-date{font-size:11px;color:var(--mu)}
+.post-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.post-image{max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;display:block}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.post-actions button{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mu)}
+.club-create{margin:14px 0}.club-create .ed label{display:flex;flex-direction:column;gap:5px;color:var(--mu);font-size:13px;flex:1}
+.club-create .ed .row{align-items:end}
+.club-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.club-card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:15px}
+.club-crest{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--a),#10271a);color:#06120a;font-size:24px;font-weight:900}
+.club-card-head{display:flex;align-items:center;gap:12px}.club-card h3{font-size:20px}
+.club-card p{color:var(--mu);font-size:13px;min-height:38px}
+.club-meta{font-size:12px;color:var(--mu);margin:8px 0}
+.club-detail-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.club-members{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.club-member{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}
+.club-member b{display:block}.club-member span{color:var(--mu)}
+.club-tabs{display:flex;gap:8px;margin:14px 0;border-bottom:1px solid var(--line)}
+.club-chat{display:grid;gap:8px;max-height:250px;overflow:auto;padding:8px;background:rgba(0,0,0,.15);border-radius:10px}
+.club-message{padding:8px 10px;background:var(--surface-soft);border-radius:9px;font-size:13px}
+.club-message small{display:block;color:var(--mu)}
+.club-compose{display:flex;gap:8px;margin-top:10px}.club-compose input{flex:1;min-width:0;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:10px}
+.auth-gate{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);display:grid;place-items:center;padding:18px}
+.auth-gate[hidden]{display:none}
+.auth-panel{width:min(460px,100%);padding:28px;box-shadow:0 20px 80px #000}
+.auth-brand{font:800 27px 'Barlow Semi Condensed';margin-bottom:24px}.auth-brand b{color:var(--a)}
+.auth-panel h1{font-size:38px;line-height:1.05;margin:8px 0}
+.auth-note{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mu);margin:18px 0}
+.auth-continue,.auth-skip{width:100%;margin-top:8px}
+@media(max-width:820px){
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:50;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(3,10,6,.96);border-top:1px solid var(--line);border-bottom:0;backdrop-filter:blur(14px)}
+ nav .logo,nav .sp,nav .chk{display:none}
+ .nb{font-size:11px;padding:8px 10px;min-width:max-content;border-bottom:0;border-radius:9px}
+ .nb[aria-current=page]{background:color-mix(in srgb,var(--a) 15%,transparent);border:0}
+ .theme-global{min-width:38px;padding:6px 9px}
+ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ footer{margin-bottom:68px}
+ .profile-cover{height:145px}.profile-head{align-items:flex-start;padding:12px}.profile-avatar-wrap{width:84px;margin-top:-48px}.profile-avatar{width:80px;height:80px}
+ .profile-heading h1{font-size:24px}.profile-head>.btn{margin-left:auto}
+ .profile-grid{grid-template-columns:1fr}
+ .club-compose{flex-direction:column}
+}
+@media(min-width:821px){.auth-panel{padding:34px}}
+
+
+/* FútbolStats v4 — acabado visual y usabilidad */
+:root{
+ --card:rgba(13,31,21,.82);
+ --line:rgba(117,190,139,.22);
+ --mu:#a8b9ad;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% -10%,color-mix(in srgb,var(--a) 17%,transparent),transparent 42%),
+  radial-gradient(ellipse at 100% 35%,rgba(250,204,21,.045),transparent 35%),
+  linear-gradient(145deg,#050b07 0%,#0a1b11 52%,#07100b 100%) fixed;
+}
+nav{
+ background:rgba(4,12,8,.94);
+ border-bottom:1px solid rgba(117,190,139,.2);
+ box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+.logo{letter-spacing:.2px}
+.nb{border-radius:9px 9px 0 0;transition:background .18s,color .18s,border-color .18s}
+.nb:hover{background:rgba(255,255,255,.055);color:var(--tx)}
+.nb[aria-current=page]{background:color-mix(in srgb,var(--a) 11%,transparent)}
+main{padding-bottom:54px}
+.view.on{animation:view-enter .22s ease-out both}
+@keyframes view-enter{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card,.post-card,.club-card,.news-card,.auth-panel{
+ border-color:rgba(140,190,151,.22);
+ box-shadow:0 12px 34px rgba(0,0,0,.16);
+}
+.card{backdrop-filter:blur(8px)}
+.btn,.theme-global,.post-actions button,.auth-continue,.auth-skip{
+ transition:transform .16s ease,border-color .16s ease,background .16s ease,filter .16s ease;
+}
+.btn:hover,.theme-global:hover,.post-actions button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn:active,.theme-global:active{transform:translateY(0)}
+.section-intro{padding:26px 0 14px}
+.section-intro h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.3px}
+.profile-cover{height:clamp(155px,25vw,230px);box-shadow:inset 0 -55px 70px rgba(0,0,0,.25)}
+.profile-head{padding:0 12px 16px}
+.profile-avatar{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.profile-stat,.profile-panel,.profile-editor,.composer,.club-detail{
+ background:rgba(12,29,19,.78);
+ border:1px solid var(--line);
+ border-radius:14px;
+}
+.post-card{padding:17px;background:linear-gradient(145deg,rgba(17,39,25,.96),rgba(9,22,14,.96))}
+.post-card+.post-card{margin-top:13px}
+.post-image{width:100%;max-height:460px;object-fit:cover;background:#050b07}
+.post-actions{padding-top:10px;border-top:1px solid var(--line)}
+.post-actions button{border-radius:999px;padding:8px 13px}
+.club-card{background:linear-gradient(145deg,rgba(17,39,25,.95),rgba(8,19,12,.95));transition:transform .18s,border-color .18s}
+.club-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 70%,transparent)}
+.club-crest{box-shadow:0 7px 18px rgba(0,0,0,.22);flex:none}
+.club-detail{padding:16px;margin-top:16px}
+.club-chat{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:300px;overflow:auto}
+.club-message{padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.07);overflow-wrap:anywhere}
+.club-message:last-child{border-bottom:0}
+.filters input:focus,.filters select:focus,.ed input:focus,.ed textarea:focus,.ed select:focus{
+ border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 14%,transparent);outline:0
+}
+.empty-state{padding:34px 18px}
+.empty-state b{color:var(--tx);font-size:17px}
+.auth-panel{background:rgba(7,19,11,.98);border-radius:20px}
+.auth-brand{letter-spacing:.2px}
+@media(max-width:820px){
+ nav{padding:7px 9px calc(7px + env(safe-area-inset-bottom,0px));gap:4px}
+ .nb{padding:10px 12px;font-size:13px}
+ main{padding-left:12px;padding-right:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .view.on{padding-bottom:8px}
+ .section-intro{padding-top:20px}
+ .profile-head{gap:12px}
+ .profile-cover{margin-top:8px}
+ .club-detail{padding:12px}
+}
+@media(max-width:480px){
+ .post-card{padding:13px}
+ .post-actions{gap:6px}
+ .post-actions button{font-size:12px;padding:8px 10px}
+ .club-card{padding:13px}
+ .auth-panel{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .view.on{animation:none}
+ .club-card,.nb,.btn,.theme-global{transition:none}
+}
+
 </style></head><body>
 <nav id="nav" aria-label="Principal"><div class="logo">⚽ <span>Fútbol<b>Stats</b></span></div>
-<button class="nb" data-v="inicio">Inicio</button><button class="nb" data-v="jugadores">Jugadores</button><button class="nb" data-v="equipos">Equipos</button><button class="nb" data-v="torneos">Torneos</button><button class="nb" data-v="premios">Premios</button><button class="nb" data-v="comparar">Comparar</button><button class="nb" data-v="chat">💬 Chat</button><button class="nb" data-v="carrera">🎮 Modo Carrera</button><button class="nb" data-v="acerca">Acerca de</button>
-<span class="sp"></span><label class="chk"><input type="checkbox" id="rm"> Reducir animaciones</label></nav>
+<button class="nb" data-v="inicio">⌂ Inicio</button><button class="nb carrera-nav" data-v="carrera">🎮 Modo Carrera</button><button class="nb" data-v="envivo">🔴 Partidos</button><button class="nb" data-v="jugadores">Jugadores</button><button class="nb" data-v="equipos">Equipos</button><button class="nb" data-v="torneos">Torneos</button><button class="nb" data-v="noticias">📰 Noticias</button><button class="nb" data-v="comunidad">Comunidad</button><button class="nb" data-v="clubes">Clubes</button><button class="nb" data-v="perfil">Perfil</button><button class="nb" data-v="premios">Premios</button><button class="nb" data-v="comparar">Comparar</button><button class="nb" data-v="chat">💬 Chat</button><button class="nb" data-v="acerca">Acerca de</button>
+<span class="sp"></span><button class="theme-global" id="global-theme" title="Personalizar tema" aria-label="Personalizar tema">🎨</button><label class="chk"><input type="checkbox" id="rm"> Reducir animaciones</label></nav>
 <main>
 <section class="view" id="v-inicio">
- <div class="hero" id="stage"><div class="fig" id="fig"></div><div class="info" id="info"></div><button class="fab" id="palbtn" aria-label="Personalizar colores" title="Personalizar colores">🎨</button></div>
+ <div class="hero" id="stage"><div class="fig" id="fig"></div><div class="info" id="info"></div></div>
  <div class="tabs" role="tablist" id="tabs"></div><div id="tabc"></div>
 </section>
 <section class="view" id="v-jugadores"><h2 style="margin-top:20px">Jugadores</h2>
@@ -148,6 +337,47 @@ select,input{max-width:100%}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.
 <section class="view" id="v-comparar"><h2 style="margin-top:20px">Comparar futbolistas</h2><div class="cmp"><select id="ca"></select><select id="cb"></select></div><div id="cmpv"></div></section>
 <section class="view" id="v-chat"></section>
 <section class="view" id="v-carrera"></section>
+
+<section class="view" id="v-noticias">
+ <div class="live-head"><div><p class="eyebrow">ACTUALIDAD FUTBOLÍSTICA</p><h2>Noticias</h2><p class="muted">Titulares de medios deportivos. Abre cada noticia en su fuente original.</p></div><button class="btn p" id="news-refresh">↻ Actualizar</button></div>
+ <div class="filters"><select id="news-source"><option value="all">Todos los medios</option><option value="AS">AS</option><option value="MARCA">MARCA</option><option value="ESPN">ESPN</option><option value="OTHER">Otros</option></select><select id="news-topic"><option value="all">Todo el fútbol</option><option value="laliga">LaLiga</option><option value="premier">Premier League</option><option value="champions">Champions League</option><option value="international">Selecciones</option></select></div>
+ <p class="muted" id="news-status" role="status">Conectando con el servicio de noticias…</p><div id="news-list" class="news-grid"></div>
+</section>
+<section class="view" id="v-envivo">
+ <div class="live-head"><div><p class="eyebrow">MARCADORES Y ESTADÍSTICAS</p><h2>Fútbol en vivo</h2><p class="muted">Resultados, calendario, tablas y rendimiento individual.</p></div><button class="btn p" id="live-refresh">↻ Actualizar</button></div>
+ <div class="tabs live-tabs"><button class="tb" data-live-tab="matches" aria-selected="true">Partidos</button><button class="tb" data-live-tab="standings">Clasificación</button><button class="tb" data-live-tab="scorers">Goleadores</button><button class="tb" data-live-tab="assists">Asistentes</button></div>
+ <div class="filters"><select id="live-league"><option value="laliga">LaLiga</option><option value="premier">Premier League</option><option value="seriea">Serie A</option><option value="bundesliga">Bundesliga</option><option value="ligue1">Ligue 1</option><option value="champions">Champions League</option><option value="worldcup">Mundial</option></select><select id="live-season"><option value="current">Temporada actual</option></select></div>
+ <p class="muted" id="live-status" role="status">Consultando proveedor de datos…</p><div id="live-content"></div>
+ <p class="api-note">Los datos en directo requieren conectar un proveedor deportivo y un backend propio. No se muestran cifras inventadas ni se simula que un partido está en vivo.</p>
+</section>
+
+<section class="view" id="v-perfil">
+ <div class="profile-cover" id="profile-cover"><div class="cover-actions"><label class="btn">Cambiar banner<input id="banner-file" type="file" accept="image/*" hidden></label></div></div>
+ <div class="profile-head card">
+  <div class="profile-avatar-wrap"><div class="profile-avatar" id="profile-avatar">⚽</div><label class="btn avatar-change">Cambiar foto<input id="avatar-file" type="file" accept="image/*" hidden></label></div>
+  <div class="profile-heading"><h1 id="profile-name">Tu perfil</h1><p class="muted" id="profile-bio">Personaliza tu identidad futbolística.</p><div class="profile-tags" id="profile-tags"><span class="tag">Aún sin dorsal</span><span class="tag">Posición sin elegir</span></div></div>
+  <button class="btn p" id="edit-profile">Editar perfil</button>
+  <button class="btn" id="fs-open-account" type="button">Cuenta / Supabase</button>
+ </div>
+ <div class="g2 profile-grid"><div class="card"><h2>Tu futbolista</h2><p class="muted">Tu dorsal y posición te identifican en todos los clubes.</p><div id="player-identity"></div></div><div class="card"><h2>Actividad</h2><div class="stats3"><div><div class="big" id="profile-post-count">0</div><div class="lbl">Publicaciones</div></div><div><div class="big" id="profile-club-count">0</div><div class="lbl">Clubes</div></div><div><div class="big">—</div><div class="lbl">Seguidores</div></div></div></div></div>
+ <div class="card editor-card" id="profile-editor" hidden><h2>Editar perfil y futbolista</h2><div class="ed">
+  <div class="row"><label>Nombre de usuario<input id="p-name" maxlength="30" placeholder="Tu nombre"></label><label>Biografía<input id="p-bio" maxlength="120" placeholder="Cuéntanos sobre ti"></label></div>
+  <div class="row"><label>Dorsal<input id="p-number" type="number" min="0" max="99" value="10"></label><label>Posición<select id="p-position"><option value="">Elige posición</option><option>Portero (POR)</option><option>Defensa central (DFC)</option><option>Lateral derecho (LD)</option><option>Lateral izquierdo (LI)</option><option>Mediocentro defensivo (MCD)</option><option>Mediocentro (MC)</option><option>Mediapunta (MCO)</option><option>Extremo derecho (ED)</option><option>Extremo izquierdo (EI)</option><option>Delantero (DC)</option></select></label><label>Equipo favorito<input id="p-team" placeholder="Opcional"></label></div>
+  <div class="row"><label>Recorte horizontal<input id="avatar-x" type="range" min="0" max="100" value="50"></label><label>Zoom<input id="avatar-zoom" type="range" min="100" max="250" value="100"></label><label>Giro<input id="avatar-rotate" type="range" min="-180" max="180" value="0"></label></div>
+  <div class="row"><button class="btn" id="avatar-flip">Voltear horizontal</button><button class="btn" id="avatar-reset">Restablecer imagen</button><button class="btn p" id="save-profile">Guardar perfil</button></div>
+ </div></div>
+</section>
+<section class="view" id="v-comunidad">
+ <div class="section-intro"><p class="eyebrow">COMUNIDAD FÚTBOLSTATS</p><h1>Publicaciones</h1><p class="muted">Comparte opiniones, momentos e imágenes con otros aficionados.</p></div>
+ <div class="card composer"><textarea id="post-text" placeholder="¿Qué está pasando en el mundo del fútbol?" maxlength="1000"></textarea><div class="composer-tools"><label class="btn">Añadir imagen<input id="post-image" type="file" accept="image/*" hidden></label><span class="muted" id="post-image-name">Sin imagen</span><button class="btn p" id="publish-post">Publicar</button></div><div id="post-preview"></div></div>
+ <div class="feed-filters"><button class="tb" data-feed="all" aria-selected="true">Para ti</button><button class="tb" data-feed="mine">Mis publicaciones</button></div><div id="feed-list" class="feed-list"></div>
+</section>
+<section class="view" id="v-clubes">
+ <div class="section-intro"><p class="eyebrow">COMUNIDADES DE AFICIONADOS</p><h1>Clubes</h1><p class="muted">Crea tu propio club, invita a otros aficionados y organiza tu comunidad.</p></div>
+ <div class="card club-create"><h2>Crear un club</h2><div class="ed"><div class="row"><label>Nombre del club<input id="club-name" maxlength="45" placeholder="Ej. Los Galácticos"></label><label>Visibilidad<select id="club-visibility"><option value="public">Público</option><option value="private">Privado (prototipo)</option></select></label></div><label>Descripción<input id="club-desc" maxlength="180" placeholder="¿De qué trata tu comunidad?"></label><button class="btn p" id="create-club">＋ Crear club</button></div></div>
+ <div id="club-list" class="club-grid"></div>
+ <div class="card" id="club-detail" hidden></div>
+</section>
 <section class="view" id="v-acerca"><div class="card" style="margin-top:20px"><h2>Acerca de FútbolStats</h2>
 <p>FútbolStats es una página para consultar estadísticas históricas del fútbol: trayectorias, goles y partidos de jugadores de ayer y de hoy, equipos, campeones de cada torneo, premios individuales y comparaciones cara a cara entre futbolistas.</p>
 <p><b>Qué puedes hacer:</b> explorar los torneos año por año (Mundial, Champions League, ligas, Eurocopa, Copa América y más) con su campeón, final y goleadores; revisar los premios individuales; comparar jugadores; y hasta conversar con una simulación de IA de cada uno.</p>
@@ -155,6 +385,29 @@ select,input{max-width:100%}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.
 <p><b>Sobre los datos:</b> cada jugador muestra bajo su nombre la fecha o criterio de sus cifras. Las fuentes cuentan de forma distinta los amistosos y las competiciones, así que los totales pueden variar; las cifras de leyendas son aproximadas y los campos sin dato verificado aparecen como N/D.</p>
 <p><b>Chat y colores:</b> las respuestas del chat son una simulación y no declaraciones reales. El botón 🎨 del perfil personaliza los colores de cada jugador en este navegador.</p></div></section>
 </main>
+
+<div class="auth-gate" id="auth-gate" hidden>
+ <div class="auth-panel card" style="max-height:90vh;overflow:auto">
+  <div class="auth-brand">⚽ Fútbol<b>Stats</b></div><p class="eyebrow">CUENTA Y SINCRONIZACIÓN</p><h1>Conecta tu cuenta</h1>
+  <p class="muted">Configura tu proyecto Supabase una sola vez en este dispositivo y crea tu cuenta de FútbolStats.</p>
+  <details open class="auth-note"><summary><b>1. Conexión con Supabase</b></summary>
+   <label style="display:block;margin-top:10px">Project URL<input id="fs-sb-url" type="url" autocomplete="url" placeholder="https://tu-proyecto.supabase.co" style="width:100%;margin-top:5px"></label>
+   <label style="display:block;margin-top:10px">Publishable key<input id="fs-sb-key" type="password" autocomplete="off" placeholder="sb_publishable_..." style="width:100%;margin-top:5px"></label>
+   <button class="btn p" id="fs-save-config" style="margin-top:12px;width:100%">Guardar y probar conexión</button>
+   <p id="fs-connection-status" class="muted" aria-live="polite" style="margin:8px 0 0">Aún no configurado.</p>
+  </details>
+  <div class="auth-note"><b>2. Tu cuenta</b>
+   <label style="display:block;margin-top:10px">Nombre de usuario<input id="fs-auth-name" maxlength="30" autocomplete="nickname" placeholder="Cómo te verán en FútbolStats" style="width:100%;margin-top:5px"></label>
+   <label style="display:block;margin-top:10px">Correo electrónico<input id="fs-auth-email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" style="width:100%;margin-top:5px"></label>
+   <label style="display:block;margin-top:10px">Contraseña<input id="fs-auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" style="width:100%;margin-top:5px"></label>
+   <button class="btn p" id="fs-signup" style="width:100%;margin-top:12px">Crear cuenta</button>
+   <button class="btn" id="fs-login" style="width:100%;margin-top:8px">Iniciar sesión</button>
+   <button class="btn" id="fs-logout" style="width:100%;margin-top:8px;display:none">Cerrar sesión</button>
+   <p id="fs-auth-status" class="muted" aria-live="polite" style="margin:10px 0 0">Configura la conexión antes de registrarte.</p>
+  </div>
+  <button class="btn auth-skip" id="skip-account">Explorar sin cuenta por ahora</button>
+ </div>
+</div>
 <footer>FútbolStats · El fútbol en números.</footer>
 <aside class="pal" id="pal" aria-label="Personalizar colores"><h3>Colores de <span id="pn"></span></h3>
 <label>Color principal <input type="color" id="c1"></label><label>Tono <input type="range" id="hue" min="0" max="360"></label>
@@ -1410,7 +1663,7 @@ const pick=e=>{const c=e.target.closest(".pc");if(c&&(e.type=="click"||e.key=="E
 $("#cat").onclick=pick;$("#cat").onkeydown=pick;
 ["q","fn","fp","ft"].forEach(i=>$("#"+i).oninput=catalog);$("#te").onchange=teams;$("#ca").onchange=$("#cb").onchange=cmp;
 $("#rm").onchange=e=>{rm=e.target.checked;document.body.classList.toggle("rm",rm);sv("fs_rm",rm)};
-$("#palbtn").onclick=()=>$("#pal").classList.toggle("on");$("#cl").onclick=()=>$("#pal").classList.remove("on");
+if($("#palbtn"))$("#palbtn").onclick=()=>$("#pal").classList.toggle("on");$("#cl").onclick=()=>$("#pal").classList.remove("on");
 const set=(k,f)=>$("#"+k).oninput=e=>{th[k]=f?f(e.target.value):e.target.value;apply()};
 set("c1");set("c2");set("cbg");th.bg=null;$("#cbg").oninput=e=>{th.bg=e.target.value;apply()};set("sat",Number);set("lit",Number);set("ang",Number);set("glow",Number);
 $("#hue").oninput=e=>{const[,s,l]=toHSL(th.c1);th.c1=toHex(+e.target.value,Math.max(s,40),cl(l,30,60));th.bg=null;apply()};
@@ -2535,5 +2788,193 @@ const css=document.createElement("style");css.textContent='.nfld{position:relati
 .kcareer-pitch{max-width:470px;width:min(100%,470px);aspect-ratio:.68/1;margin:10px auto 14px}.ed button[data-a]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}.kcareer-pitch .kp{width:100%;min-width:0;padding:4px 2px;font-size:11px}.kcareer-pitch .kp small{font-size:clamp(8px,1.1vw,11px)}.kcareer-pitch .kp b{font-size:clamp(13px,1.7vw,18px)}.career-minigame-panel{width:min(100%,960px);max-height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}.career-minigame-panel>svg,.career-minigame-panel>div[style*="max-width:420px"]{max-width:min(100%,760px)!important}.career-minigame-panel p{max-width:760px!important}.career-minigame-panel button{max-width:760px!important}@media(min-width:800px){.kcareer-pitch{max-width:560px;width:min(100%,560px)}.career-minigame-overlay{padding:28px 5vw}.career-minigame-panel h2{font-size:clamp(26px,2.4vw,38px)}.career-minigame-panel>div[style*="max-width:420px"]{width:min(100%,760px)!important}.career-minigame-panel svg{max-height:58vh}.kcareer-pitch{max-width:760px}}@media(max-width:600px){.kcareer-pitch{max-width:470px}.career-minigame-panel{width:100%}}
 `;document.head.appendChild(css);draw();
 })();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</script>
+<script>
+/* FútbolStats: conectores de noticias y datos deportivos.
+   El frontend consume endpoints propios; las claves del proveedor permanecen en el servidor. */
+(()=>{
+ const API_BASE=(window.FUTBOLSTATS_API_BASE||"").replace(/\/$/,"");
+ const $=id=>document.getElementById(id);
+ const safe=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dateFmt=v=>{if(!v)return "Fecha no disponible";const d=new Date(v);return isNaN(d)?"Fecha no disponible":d.toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"})};
+ let liveTab="matches",newsCache=[];
+ async function get(path){
+   if(!API_BASE) throw new Error("backend_missing");
+   const r=await fetch(API_BASE+path,{headers:{"Accept":"application/json"}});
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   return r.json();
+ }
+ function empty(el,title,detail){el.innerHTML='<div class="empty-state"><b>'+safe(title)+'</b><p>'+safe(detail)+'</p></div>'}
+ async function loadNews(){
+   const status=$("news-status"),list=$("news-list");status.textContent="Actualizando noticias…";
+   try{
+     const data=await get("/api/news");
+     newsCache=Array.isArray(data)?data:(data.items||[]);
+     renderNews();
+     status.textContent=newsCache.length?"Última consulta: "+new Date().toLocaleTimeString("es-MX"):"No hay noticias disponibles en este momento.";
+   }catch(e){
+     status.textContent=e.message==="backend_missing"?"Noticias aún no conectadas: configura la URL del backend.":"No se pudo actualizar el servicio de noticias.";
+     empty(list,"Noticias no disponibles","Cuando conectes el backend, aquí aparecerán titulares recientes de AS, MARCA, ESPN y otras fuentes, con enlace al artículo original.");
+   }
+ }
+ function renderNews(){
+   const src=$("news-source")?.value||"all",topic=$("news-topic")?.value||"all";
+   const items=newsCache.filter(n=>(src==="all"||(src==="OTHER"?!["AS","MARCA","ESPN"].includes(String(n.source||"").toUpperCase()):String(n.source||"").toUpperCase().includes(src)))&&(topic==="all"||!n.topic||n.topic===topic));
+   const list=$("news-list");if(!items.length){empty(list,"No hay noticias para este filtro","Prueba otra categoría o vuelve a actualizar.");return}
+   list.innerHTML=items.map(n=>'<article class="news-card">'+(n.image?'<img loading="lazy" src="'+safe(n.image)+'" alt="">':'')+'<div class="news-meta"><b>'+safe(n.source||"Fuente")+'</b><span>'+safe(dateFmt(n.publishedAt))+'</span></div><h3>'+safe(n.title)+'</h3><p>'+safe(n.description||"")+'</p><a href="'+safe(n.url||"#")+'" target="_blank" rel="noopener noreferrer">Leer en '+safe(n.source||"la fuente")+' ↗</a></article>').join("");
+ }
+ function renderLive(data){
+   const el=$("live-content");
+   if(liveTab==="matches"){
+     const items=data.matches||[];if(!items.length){empty(el,"No hay partidos disponibles","El proveedor no ha devuelto partidos para esta competición.");return}
+     el.innerHTML=items.map(m=>'<article class="live-match"><div class="live-team"><span>'+(m.homeCrest?'<img src="'+safe(m.homeCrest)+'" width="25" height="25" alt="">':'')+'</span><span>'+safe(m.homeTeam)+'</span></div><div class="live-score">'+safe(m.homeScore??"–")+' : '+safe(m.awayScore??"–")+'<small>'+(m.status==="LIVE"?'<span class="live-dot">● EN VIVO</span>':safe(m.minute?m.minute+"'":m.statusLabel||m.date||"Programado"))+'</small></div><div class="live-team"><span>'+safe(m.awayTeam)+'</span>'+(m.awayCrest?'<img src="'+safe(m.awayCrest)+'" width="25" height="25" alt="">':'')+'</div></article>').join("");
+   }else{
+     const key=liveTab,items=data[key]||[];
+     if(!items.length){empty(el,"Estadísticas no disponibles","El proveedor todavía no ofrece datos para esta tabla o competición.");return}
+     const rows=items.map((x,i)=>'<tr><td>'+(safe(x.position??i+1))+'</td><td>'+safe(x.team||x.player||x.name)+'</td>'+(liveTab==="standings"?'<td>'+safe(x.played??"–")+'</td><td>'+safe(x.won??"–")+'</td><td>'+safe(x.drawn??"–")+'</td><td>'+safe(x.lost??"–")+'</td><td><b>'+safe(x.points??"–")+'</b></td>':'<td>'+safe(x.team||"–")+'</td><td><b>'+safe(x.goals??x.assists??"–")+'</b></td>')+'</tr>').join("");
+     el.innerHTML='<div class="data-table-wrap"><table><thead><tr>'+(liveTab==="standings"?"<th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Pts</th>":"<th>#</th><th>Jugador</th><th>Equipo</th><th>"+(liveTab==="scorers"?"Goles":"Asistencias")+"</th>")+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+   }
+ }
+ async function loadLive(){
+   const status=$("live-status");status.textContent="Actualizando datos…";
+   const league=$("live-league")?.value||"laliga",season=$("live-season")?.value||"current";
+   try{const data=await get("/api/football?competition="+encodeURIComponent(league)+"&season="+encodeURIComponent(season));renderLive(data);status.textContent="Datos consultados: "+new Date().toLocaleTimeString("es-MX");}
+   catch(e){status.textContent=e.message==="backend_missing"?"Estadísticas en vivo aún no conectadas: configura la URL del backend.":"No se pudo consultar el proveedor deportivo.";empty($("live-content"),"Datos en vivo no disponibles","Conecta un proveedor de datos mediante el backend para mostrar marcadores, clasificación, goleadores y asistentes reales.");}
+ }
+ document.querySelectorAll('.nb[data-v="noticias"],.nb[data-v="envivo"]').forEach(b=>b.addEventListener("click",()=>{if(b.dataset.v==="noticias")loadNews();else loadLive()}));
+ $("news-refresh")?.addEventListener("click",loadNews);$("live-refresh")?.addEventListener("click",loadLive);
+ $("news-source")?.addEventListener("change",renderNews);$("news-topic")?.addEventListener("change",renderNews);
+ $("live-league")?.addEventListener("change",loadLive);$("live-season")?.addEventListener("change",loadLive);
+ document.querySelectorAll("[data-live-tab]").forEach(b=>b.addEventListener("click",()=>{liveTab=b.dataset.liveTab;document.querySelectorAll("[data-live-tab]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));loadLive()}));
+ // Actualización periódica moderada; en directo se consulta cada 60 s y noticias cada 15 min.
+ setInterval(()=>{if(document.getElementById("v-noticias")?.classList.contains("on"))loadNews();},15*60*1000);
+ setInterval(()=>{if(document.getElementById("v-envivo")?.classList.contains("on"))loadLive();},60*1000);
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+ let profile=read("fs_profile_v2",null),posts=read("fs_posts_v2",[]),clubs=read("fs_clubs_v2",[]),pendingAvatar="",pendingBanner="",pendingPostImage="",avatarFlip=false,feedMode="all",activeClub=null;
+ const gate=$("auth-gate");
+ function avatarStyle(url){return url?`background-image:url('${url}')`:""}
+ function refreshProfile(){
+  profile=profile||{name:"Aficionado",bio:"",number:10,position:"",team:"",avatar:"",banner:""};
+  $("profile-name").textContent=profile.name||"Aficionado";$("profile-bio").textContent=profile.bio||"Sin biografía todavía.";
+  $("profile-avatar").style.backgroundImage=profile.avatar?`url("${profile.avatar}")`:"";$("profile-avatar").textContent=profile.avatar?"":"⚽";
+  $("profile-cover").style.backgroundImage=profile.banner?`url("${profile.banner}")`:"";
+  $("profile-tags").innerHTML=`<span class="tag">#${esc(profile.number??"—")}</span><span class="tag">${esc(profile.position||"Posición sin elegir")}</span>${profile.team?`<span class="tag">${esc(profile.team)}</span>`:""}`;
+  $("player-identity").innerHTML=`<div class="player-chip"><div class="player-shirt">${esc(profile.number??"—")}</div><div><b>${esc(profile.name)}</b><p class="muted">${esc(profile.position||"Elige tu posición")}</p><small class="muted">${esc(profile.team||"Sin equipo favorito")}</small></div></div>`;
+  $("profile-post-count").textContent=posts.filter(x=>x.owner==="me").length;$("profile-club-count").textContent=clubs.filter(c=>c.joined).length;
+  $("p-name").value=profile.name||"";$("p-bio").value=profile.bio||"";$("p-number").value=profile.number??10;$("p-position").value=profile.position||"";$("p-team").value=profile.team||"";
+ }
+ function imageFile(file,cb){if(!file)return;if(!file.type.startsWith("image/"))return alert("Selecciona un archivo de imagen.");if(file.size>5*1024*1024)return alert("La imagen debe pesar menos de 5 MB en esta versión.");const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
+ function renderFeed(){
+  const list=$("feed-list"),shown=posts.filter(p=>feedMode==="all"||p.owner==="me").slice().reverse();
+  list.innerHTML=shown.length?shown.map(p=>`<article class="post-card" data-post="${esc(p.id)}"><div class="post-top"><div class="post-avatar" style="${p.avatar?`background-image:url('${p.avatar}')`:""}">${p.avatar?"":"⚽"}</div><div><div class="post-author">${esc(p.name)}</div><div class="post-date">${esc(p.date)}</div></div></div><div class="post-body">${esc(p.text)}</div>${p.image?`<img class="post-image" src="${p.image}" alt="Imagen de la publicación">`:""}<div class="post-actions"><button data-action="like">♡ ${p.likes||0} Me gusta</button><button data-action="save">☆ ${p.saved?"Guardado":"Guardar"}</button>${p.owner==="me"?'<button data-action="delete">Eliminar</button>':""}</div></article>`).join(""):'<div class="empty-state">Todavía no hay publicaciones. ¡Sé el primero en compartir algo!</div>';
+ }
+ $("publish-post").onclick=()=>{
+  const text=$("post-text").value.trim();if(!text&&!pendingPostImage)return alert("Escribe algo o añade una imagen.");
+  const p=profile||{name:"Aficionado",avatar:""};posts.push({id:Date.now().toString(),owner:"me",name:p.name,avatar:p.avatar||"",text,image:pendingPostImage,date:new Date().toLocaleString("es-MX"),likes:0,saved:false});
+  write("fs_posts_v2",posts);$("post-text").value="";$("post-image-name").textContent="Sin imagen";$("post-preview").innerHTML="";pendingPostImage="";renderFeed();refreshProfile();
+ };
+ $("post-image").onchange=e=>imageFile(e.target.files[0],src=>{pendingPostImage=src;$("post-image-name").textContent=e.target.files[0].name;$("post-preview").innerHTML=`<img src="${src}" alt="Vista previa">`});
+ $("feed-list").onclick=e=>{const b=e.target.closest("button[data-action]"),card=e.target.closest("[data-post]");if(!b||!card)return;const p=posts.find(x=>x.id===card.dataset.post);if(!p)return;if(b.dataset.action==="like")p.likes=(p.likes||0)+1;if(b.dataset.action==="save")p.saved=!p.saved;if(b.dataset.action==="delete"&&p.owner==="me")posts=posts.filter(x=>x!==p);write("fs_posts_v2",posts);renderFeed();refreshProfile()};
+ document.querySelectorAll("[data-feed]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.feed;document.querySelectorAll("[data-feed]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));renderFeed()});
+ function renderClubs(){
+  $("club-list").innerHTML=clubs.map(c=>`<article class="club-card"><div class="club-card-head"><div class="club-crest">${esc(c.name.slice(0,1).toUpperCase())}</div><div><h3>${esc(c.name)}</h3><div class="club-meta">${c.visibility==="private"?"Privado":"Público"} · ${c.joined?"Eres aficionado":"Comunidad"} · ${c.members.length} aficionados</div></div></div><p>${esc(c.desc||"Comunidad de FútbolStats.")}</p><button class="btn p" data-club="${esc(c.id)}">${c.joined?"Abrir club":"Unirse"}</button></article>`).join("")||'<div class="empty-state">Aún no hay clubes. Crea el primero.</div>';
+ }
+ $("create-club").onclick=()=>{const name=$("club-name").value.trim();if(!name)return alert("Escribe el nombre del club.");const c={id:Date.now().toString(),name,desc:$("club-desc").value.trim(),visibility:$("club-visibility").value,joined:true,owner:"me",members:[{name:profile?.name||"Presidente",role:"Presidente",position:profile?.position||"",number:profile?.number??10}],messages:[]};clubs.push(c);write("fs_clubs_v2",clubs);$("club-name").value="";$("club-desc").value="";renderClubs();refreshProfile();openClub(c.id)};
+ $("club-list").onclick=e=>{const b=e.target.closest("[data-club]");if(!b)return;const c=clubs.find(x=>x.id===b.dataset.club);if(!c)return;if(!c.joined){c.joined=true;c.members.push({name:profile?.name||"Aficionado",role:"Aficionado",position:profile?.position||"",number:profile?.number??10});write("fs_clubs_v2",clubs);renderClubs();refreshProfile()}openClub(c.id)};
+ function openClub(id){const c=clubs.find(x=>x.id===id);if(!c)return;activeClub=id;const d=$("club-detail");d.hidden=false;d.innerHTML=`<div class="club-detail-head"><div class="club-crest">${esc(c.name[0].toUpperCase())}</div><div style="flex:1"><h2>${esc(c.name)}</h2><p class="muted">${esc(c.desc)} · ${c.visibility==="private"?"Privado":"Público"}</p></div><button class="btn" id="close-club">Cerrar</button></div><div class="club-tabs"><b>Chat general</b><span class="muted">·</span><span class="muted">Aficionados</span></div><h3>Plantilla de la comunidad</h3><div class="club-members">${c.members.map(m=>`<div class="club-member"><b>${esc(m.name)}</b><span>${esc(m.role)}${m.position?" · "+esc(m.position):""}${m.number!=null?" · #"+esc(m.number):""}</span></div>`).join("")}</div><h3>Chat</h3><div class="club-chat" id="club-chat">${c.messages.map(m=>`<div class="club-message"><b>${esc(m.name)}</b><small>${esc(m.date)}</small>${esc(m.text)}</div>`).join("")||'<span class="muted">Todavía no hay mensajes.</span>'}</div><div class="club-compose"><input id="club-message-input" placeholder="Escribe un mensaje…" maxlength="500"><button class="btn p" id="club-send">Enviar</button></div><p class="muted" style="font-size:11px">Los cargos y mensajes se guardan localmente en este prototipo. Los permisos multiusuario llegarán con el backend.</p>`;
+  $("close-club").onclick=()=>{d.hidden=true};$("club-send").onclick=()=>{const input=$("club-message-input"),text=input.value.trim();if(!text)return;c.messages.push({name:profile?.name||"Aficionado",text,date:new Date().toLocaleTimeString("es-MX")});write("fs_clubs_v2",clubs);openClub(id)};
+ }
+ $("edit-profile").onclick=()=>$("profile-editor").hidden=!$("profile-editor").hidden;
+ $("avatar-file").onchange=e=>imageFile(e.target.files[0],src=>{pendingAvatar=src;$("profile-avatar").style.backgroundImage=`url("${src}")`;$("profile-avatar").textContent=""});
+ $("banner-file").onchange=e=>imageFile(e.target.files[0],src=>{pendingBanner=src;$("profile-cover").style.backgroundImage=`url("${src}")`});
+ $("avatar-flip").onclick=()=>{avatarFlip=!avatarFlip;$("profile-avatar").style.transform=`scaleX(${avatarFlip?-1:1})`};
+ function updateAvatarTransform(){const x=$("avatar-x").value,zoom=$("avatar-zoom").value,rot=$("avatar-rotate").value;$("profile-avatar").style.backgroundPosition=x+"% 50%";$("profile-avatar").style.backgroundSize=zoom+"%";$("profile-avatar").style.transform=`scaleX(${avatarFlip?-1:1}) rotate(${rot}deg)`;}
+ ["avatar-x","avatar-zoom","avatar-rotate"].forEach(id=>$(id).oninput=updateAvatarTransform);
+ $("avatar-reset").onclick=()=>{pendingAvatar="";avatarFlip=false;$("profile-avatar").style.transform="";$("profile-avatar").style.backgroundSize="";$("profile-avatar").style.backgroundPosition="";$("profile-avatar").style.backgroundImage=profile?.avatar?`url("${profile.avatar}")`:"";$("profile-avatar").textContent=profile?.avatar?"":"⚽"};
+ $("save-profile").onclick=()=>{profile={...(profile||{}),name:$("p-name").value.trim()||"Aficionado",bio:$("p-bio").value.trim(),number:Math.max(0,Math.min(99,Number($("p-number").value)||0)),position:$("p-position").value,team:$("p-team").value.trim(),avatar:pendingAvatar||profile?.avatar||"",banner:pendingBanner||profile?.banner||"",avatarFlip};write("fs_profile_v2",profile);pendingAvatar="";pendingBanner="";refreshProfile();$("profile-editor").hidden=true;renderFeed();renderClubs()};
+ $("global-theme").onclick=()=>{if($("pal"))$("pal").classList.toggle("on")};
+ $("demo-account").onclick=()=>{if(!profile)profile={name:"Aficionado",bio:"",number:10,position:"",team:"",avatar:"",banner:""};write("fs_profile_v2",profile);gate.hidden=true;refreshProfile()};
+ $("skip-account").onclick=()=>{gate.hidden=true;refreshProfile()};
+ // Navigation-aware loaders and refreshes
+ document.querySelectorAll('.nb[data-v="comunidad"]').forEach(b=>b.addEventListener("click",renderFeed));
+ document.querySelectorAll('.nb[data-v="clubes"]').forEach(b=>b.addEventListener("click",renderClubs));
+ document.querySelectorAll('.nb[data-v="perfil"]').forEach(b=>b.addEventListener("click",refreshProfile));
+ refreshProfile();renderFeed();renderClubs();
+ if(!read("fs_onboard_seen",false)){gate.hidden=false;$("demo-account").onclick=()=>{if(!profile)profile={name:"Aficionado",bio:"",number:10,position:"",team:"",avatar:"",banner:""};write("fs_profile_v2",profile);write("fs_onboard_seen",true);gate.hidden=true;refreshProfile()};$("skip-account").onclick=()=>{write("fs_onboard_seen",true);gate.hidden=true;refreshProfile()}}
+ // Ensure newly introduced view navigation remains in the existing single-page router.
+})();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const cfgKey='fs_supabase_config_v1';
+ let client=null, currentUser=null;
+ const say=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+ const readCfg=()=>{try{return JSON.parse(localStorage.getItem(cfgKey)||'null')}catch{return null}};
+ function makeClient(cfg){
+  if(!window.supabase?.createClient)throw new Error('No se pudo cargar la biblioteca de Supabase. Comprueba tu conexión a internet y vuelve a abrir la aplicación.');
+  if(!cfg?.url||!cfg?.key)throw new Error('Falta Project URL o Publishable key.');
+  return window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ }
+ async function init(){
+  const cfg=readCfg(); if(!cfg)return;
+  try{client=makeClient(cfg);const {data,error}=await client.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;updateAuthUI();if(currentUser)await syncLocalProfile(currentUser);say('fs-connection-status','Conexión configurada correctamente.');say('fs-auth-status',currentUser?'Sesión activa: '+currentUser.email:'Conexión lista. Puedes crear una cuenta o iniciar sesión.');}
+  catch(e){client=null;say('fs-connection-status','No se pudo conectar: '+(e.message||e));}
+ }
+ function updateAuthUI(){const b=$('fs-logout');if(b)b.style.display=currentUser?'block':'none';}
+ async function syncLocalProfile(user){
+  const meta=user.user_metadata||{};let p={name:meta.display_name||user.email?.split('@')[0]||'Aficionado',bio:'',number:10,position:'',team:'',avatar:'',banner:''};
+  try{const old=JSON.parse(localStorage.getItem('fs_profile_v2')||'null');if(old)p={...p,...old,name:meta.display_name||old.name||p.name};localStorage.setItem('fs_profile_v2',JSON.stringify(p));}catch{}
+ }
+ async function saveConfig(){
+  const url=$('fs-sb-url').value.trim().replace(/\/$/,'');const key=$('fs-sb-key').value.trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){say('fs-connection-status','La URL debe tener el formato https://tu-proyecto.supabase.co');return;}
+  if(!key.startsWith('sb_publishable_')&&!key.startsWith('eyJ')){say('fs-connection-status','La clave no parece una Publishable key. No uses Secret key.');return;}
+  try{const candidate=makeClient({url,key});const {error}=await candidate.auth.getSession();if(error)throw error;localStorage.setItem(cfgKey,JSON.stringify({url,key}));client=candidate;say('fs-connection-status','Conexión configurada correctamente.');say('fs-auth-status','Ya puedes crear tu cuenta o iniciar sesión.');}
+  catch(e){say('fs-connection-status','Error de conexión: '+(e.message||e));}
+ }
+ async function auth(mode){
+  if(!client){say('fs-auth-status','Primero guarda y prueba la conexión de Supabase.');return;}
+  const email=$('fs-auth-email').value.trim(),password=$('fs-auth-password').value,name=$('fs-auth-name').value.trim();
+  if(!email||!password){say('fs-auth-status','Escribe tu correo y contraseña.');return;}
+  if(password.length<6){say('fs-auth-status','La contraseña debe tener al menos 6 caracteres.');return;}
+  say('fs-auth-status',mode==='signup'?'Creando tu cuenta…':'Iniciando sesión…');
+  try{
+   let result;
+   if(mode==='signup'){
+    result=await client.auth.signUp({email,password,options:{data:{display_name:name||email.split('@')[0]}}});
+    if(result.error)throw result.error;
+    if(result.data.session){currentUser=result.data.user;await syncLocalProfile(currentUser);localStorage.setItem('fs_onboard_seen','true');say('fs-auth-status','¡Cuenta creada y sesión iniciada!');location.reload();return;}
+    say('fs-auth-status','Cuenta creada. Revisa tu correo y confirma el registro; después vuelve e inicia sesión.');
+   }else{
+    result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;
+    currentUser=result.data.user;await syncLocalProfile(currentUser);localStorage.setItem('fs_onboard_seen','true');say('fs-auth-status','¡Sesión iniciada!');location.reload();
+   }
+  }catch(e){say('fs-auth-status','No se pudo completar: '+(e.message||e));}
+ }
+ async function logout(){if(!client)return;const {error}=await client.auth.signOut();if(error){say('fs-auth-status',error.message);return;}currentUser=null;updateAuthUI();say('fs-auth-status','Sesión cerrada en este dispositivo.');}
+ const gate=$('auth-gate');
+ $('fs-save-config')?.addEventListener('click',saveConfig);
+ $('fs-signup')?.addEventListener('click',()=>auth('signup'));
+ $('fs-login')?.addEventListener('click',()=>auth('login'));
+ $('fs-logout')?.addEventListener('click',logout);
+ $('fs-open-account')?.addEventListener('click',()=>{gate.hidden=false;const c=readCfg();if(c){$('fs-sb-url').value=c.url;$('fs-sb-key').value=c.key;} });
+ $('skip-account')?.addEventListener('click',()=>{gate.hidden=true;localStorage.setItem('fs_onboard_seen','true')});
+ $('demo-account')?.addEventListener('click',()=>{gate.hidden=true;localStorage.setItem('fs_onboard_seen','true')});
+ const c=readCfg();if(c){$('fs-sb-url').value=c.url;$('fs-sb-key').value=c.key;}
+ init();
+})();
+</script>
+
 </body></html>
